@@ -1,0 +1,225 @@
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h1, h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Task Form */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form input[type="text"],
+form select,
+form input[type="datetime-local"] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 10px 20px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Filters */
+.filters {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  margin: 0 5px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #eee;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: #007bff;
+  color: white;
+}
+
+/* Task Lists */
+ul {
+  list-style: none;
+}
+
+li.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-left: 5px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+li.task:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Category Colors */
+.task.work { border-left: 5px solid #2196f3; }
+.task.personal { border-left: 5px solid #e91e63; }
+.task.school { border-left: 5px solid #4caf50; }
+.task.shopping { border-left: 5px solid #ff9800; }
+
+/* Completed Tasks */
+#completed-tasks .task {
+  background: #e0ffe0;
+  color: #444;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+/* Buttons inside tasks */
+li.task button {
+  margin-left: 5px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+li.task button.delete { background: #f44336; color: white; }
+li.task button.complete { background: #4caf50; color: white; }
+
+/* Deadline text */
+.deadline {
+  font-size: 0.8em;
+  color: #d9534f;
+  margin-left: 10px;
+}
+
+/* Clear Completed */
+#clear-completed {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+#clear-completed:hover {
+  background: #e60000;
+}
+
+/* Toast Notifications */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.toast {
+  position: relative;
+  padding: 12px 40px 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: slideIn 0.3s ease forwards;
+}
+
+.toast.success { background: #4caf50; }
+.toast.error { background: #f44336; }
+.toast.warning { background: #ff9800; }
+.toast.info { background: #2196f3; }
+
+.toast .close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.toast .progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(1) translateY(8px);
+  opacity: 0;
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.toast.show .progress {
+  transform: scaleX(1) translateY(0);
+  opacity: 1;
+}
+
+.toast.success .progress { background: #4caf50; }
+.toast.error .progress { background: #f44336; }
+.toast.warning .progress { background: #ff9800; }
+.toast.info .progress { background: #2196f3; }
+
+@keyframes fadeIn { from {opacity:0; transform:translateY(-10px);} to {opacity:1; transform:translateY(0);} }
+@keyframes slideIn { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes slideOut { from {opacity:1; transform:translateY(0);} to {opacity:0; transform:translateY(-20px);} }
+
+/* Responsive */
+@media (max-width: 600px) {
+  form { flex-direction: column; }
+  form input[type="text"], form select, form input[type="datetime-local"], form button { width: 100%; }
+  .filters button { margin-bottom: 5px; width: 48%; }
+  li.task { flex-direction: column; align-items: flex-start; }
+  li.task button { margin-left: 0; margin-top: 5px; }
+}
